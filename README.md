@@ -48,7 +48,7 @@ removing an account never deletes cloud data and there is no "delete cloud file"
 
 ## Install (Ubuntu 24.04)
 
-Download `cloudplayx_1.2.0-1_all.deb` from the Releases page (or build it with `sh packaging/build_deb.sh`), open it in your software centre, then start
+Build the installer with `sh packaging/build_deb.sh` (creates `cloudplayx_1.2.0-1_all.deb`), open it in your software centre, then start
 **CLOUDPLAY X** from the applications menu. It installs `rclone` and `fuse3` as recommended packages. Full first-run guide: [docs/USER_GUIDE.md](docs/USER_GUIDE.md).
 
 ## Honest status
