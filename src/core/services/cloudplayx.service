@@ -1,0 +1,32 @@
+# CloudPlay X Linux JSON REST API - systemd *user* service (persistent mode).
+#
+# This is the single canonical unit.  Install it with:
+#     cloudplay install-service          # writes this file, enables and starts it
+#     cloudplay uninstall-service        # stops, disables and removes it (data is kept)
+#
+# Placeholders are filled in by `cloudplay install-service`:
+#   @APP_ROOT@  directory that contains src/ (read-only install location)
+#   @PYTHON@    absolute python3 interpreter
+#   @DATA_DIR@  $XDG_DATA_HOME/cloudplayx (default ~/.local/share/cloudplayx)
+#   @PORT@      loopback port (default 8000)
+# The database and cache live in @DATA_DIR@, never inside @APP_ROOT@.
+
+[Unit]
+Description=CloudPlay X Linux JSON REST API
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=@APP_ROOT@
+Environment="PYTHONPATH=@APP_ROOT@"
+Environment=PYTHONDONTWRITEBYTECODE=1
+Environment="CLOUDPLAY_DB=@DATA_DIR@/cloudplay.db"
+Environment="CLOUDPLAY_CACHE=@DATA_DIR@/cache"
+ExecStart=@PYTHON@ -m src.cli.main serve-api --host 127.0.0.1 --port @PORT@ --register
+Restart=on-failure
+RestartSec=3
+UMask=0077
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=default.target

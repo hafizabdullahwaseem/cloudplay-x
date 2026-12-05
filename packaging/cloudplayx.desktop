@@ -1,0 +1,16 @@
+[Desktop Entry]
+Type=Application
+Name=CLOUDPLAY X
+GenericName=Cloud storage and cache
+Comment=Intelligent cloud storage and cache platform
+Exec=@GUI@
+Icon=cloudplayx
+Terminal=false
+StartupNotify=true
+Categories=Utility;Network;
+Keywords=cloud;cache;rclone;games;ai;
+Actions=quit;
+
+[Desktop Action quit]
+Name=Quit CLOUDPLAY X
+Exec=@GUI@ --quit
